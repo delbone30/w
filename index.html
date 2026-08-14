@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>WhatsApp | Papi Home Decor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f0ea;
+      color: #1f1f1f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(100%, 430px);
+      background: #fff;
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.10);
+      text-align: center;
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+    .subtitle {
+      color: #666;
+      margin: 10px 0 22px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .message {
+      background: #f7f5f1;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .message strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+    }
+    .button {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      background: #171717;
+      color: #fff;
+      margin-top: 8px;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #666;
+      min-height: 20px;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #888;
+      line-height: 1.45;
+    }
+    .footer {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Papi Home Decor</div>
+    <h1>Fale conosco no WhatsApp</h1>
+    <p class="subtitle">Estamos tentando abrir o WhatsApp automaticamente.</p>
+
+    <div class="message">
+      <strong>Mensagem pronta</strong>
+      Olá! Quero conhecer os produtos em Impressão 3D da Papi Home Decor
+    </div>
+
+    <a class="button" id="openBtn" href="https://wa.me/5567996369929?text=Ol%C3%A1%21%20Quero%20conhecer%20os%20produtos%20em%20Impress%C3%A3o%203D%20da%20Papi%20Home%20Decor">ABRIR WHATSAPP</a>
+    <div class="status" id="status">Se o aplicativo não abrir sozinho, toque no botão acima.</div>
+
+    <p class="hint">
+      Em alguns celulares, o navegador pode pedir confirmação antes de abrir o aplicativo.
+    </p>
+
+    <div class="footer">Peças que transformam ambientes.</div>
+  </main>
+
+  <script>
+    const appUrl = 'whatsapp://send?phone=5567996369929&text=Ol%C3%A1%21%20Quero%20conhecer%20os%20produtos%20em%20Impress%C3%A3o%203D%20da%20Papi%20Home%20Decor';
+    const fallbackUrl = 'https://wa.me/5567996369929?text=Ol%C3%A1%21%20Quero%20conhecer%20os%20produtos%20em%20Impress%C3%A3o%203D%20da%20Papi%20Home%20Decor';
+
+    // Try opening the installed WhatsApp app automatically.
+    setTimeout(() => {
+      window.location.href = appUrl;
+    }, 250);
+
+    // If the deep link is blocked or app is unavailable, keep the page usable.
+    setTimeout(() => {
+      document.getElementById('status').textContent =
+        'Se o WhatsApp não abriu, toque em ABRIR WHATSAPP.';
+    }, 1800);
+
+    document.getElementById('openBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        window.location.href = fallbackUrl;
+      }, 700);
+    });
+  </script>
+</body>
+</html>
